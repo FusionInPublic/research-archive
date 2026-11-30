@@ -1,0 +1,55 @@
+name: Archive checked fusion submissions
+on:
+  push:
+    branches: [main]
+    paths:
+      - tools/archive.py
+      - tools/scout.py
+      - tools/archive_questions.py
+      - .github/workflows/archive.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reviewed-receipt-archive
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 tools/scout.py
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - run: python3 tools/archive.py --sync
+      - name: Save new receipts
+        shell: bash
+        run: |
+          git add -- receipts/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive independently checked fusion receipts"
+          git push origin HEAD:main
+      - name: Archive the question bank and follow-up graph
+        run: |
+          python3 tools/archive_questions.py
+          git add -- question-bank.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Archive question bank and follow-up links"
+          git push origin HEAD:main
