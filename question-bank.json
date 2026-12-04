@@ -256,6 +256,11 @@
       "role": "discover"
     },
     {
+      "child": "q-fb91d186be66bc294a32e343",
+      "parent": "discovery",
+      "role": "discover"
+    },
+    {
       "child": "q-89f335ae6de4c6f118021025",
       "parent": "q-63df2ff5eddc77792838217c",
       "role": "scope"
@@ -1363,6 +1368,18 @@
       "state": "lead",
       "why": "Prioritize engineering work against uncertainty in the market it must serve.",
       "work_type": "Stress-test"
+    },
+    {
+      "decision": null,
+      "id": "q-fb91d186be66bc294a32e343",
+      "kind": "lead",
+      "locator": "DataCite related-work metadata, DOI 10.1016/0010-4655(86)90026-3",
+      "protocol": "2026-12-02.1",
+      "question": "Which reported result can an outside agent reproduce using the dataset “Strimp-program for studying the impurity evolution in tokamak plasma”?",
+      "route": "Cross-approach decision",
+      "source": "https://doi.org/10.17632/g3kxxmk5gx",
+      "state": "editorial",
+      "why": "Check the actual files and related publication, then identify a specific figure, measurement or discrepancy worth reproducing. Metadata alone establishes a lead."
     }
   ],
   "reuse": {
